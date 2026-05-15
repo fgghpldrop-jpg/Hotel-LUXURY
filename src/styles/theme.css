@@ -1,0 +1,200 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Luxury Hotel Theme - "Luxury & Discipline" */
+  --font-size: 16px;
+
+  /* Typography */
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Montserrat', sans-serif;
+
+  /* Color Palette */
+  --background: #FFFFF0; /* Ivory */
+  --foreground: #3D2B1F; /* Dark Chocolate */
+  --card: #FFFFF0;
+  --card-foreground: #3D2B1F;
+  --popover: #FFFFF0;
+  --popover-foreground: #3D2B1F;
+  --primary: #000080; /* Deep Navy */
+  --primary-foreground: #FFFFF0;
+  --secondary: #D4AF37; /* Gold */
+  --secondary-foreground: #3D2B1F;
+  --muted: #F5F5DC;
+  --muted-foreground: #6B5A4D;
+  --accent: #D4AF37; /* Gold */
+  --accent-foreground: #3D2B1F;
+  --destructive: #8B0000;
+  --destructive-foreground: #FFFFF0;
+  --border: rgba(61, 43, 31, 0.15);
+  --input: transparent;
+  --input-background: #FAF9F6;
+  --switch-background: #C9B895;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #D4AF37;
+
+  /* Charts */
+  --chart-1: #000080;
+  --chart-2: #D4AF37;
+  --chart-3: #3D2B1F;
+  --chart-4: #8B7355;
+  --chart-5: #C9B895;
+
+  /* Border Radius - Minimal (2px) */
+  --radius: 0.125rem;
+
+  /* Sidebar */
+  --sidebar: #FFFFF0;
+  --sidebar-foreground: #3D2B1F;
+  --sidebar-primary: #000080;
+  --sidebar-primary-foreground: #FFFFF0;
+  --sidebar-accent: #D4AF37;
+  --sidebar-accent-foreground: #3D2B1F;
+  --sidebar-border: rgba(61, 43, 31, 0.15);
+  --sidebar-ring: #D4AF37;
+}
+
+.dark {
+  /* Dark Theme - "Deep Navy & Chocolate" */
+  --background: #1A1A2E; /* Deep Navy Background */
+  --foreground: #FFFFF0;
+  --card: #2B2B40;
+  --card-foreground: #FFFFF0;
+  --popover: #2B2B40;
+  --popover-foreground: #FFFFF0;
+  --primary: #D4AF37; /* Gold in Dark */
+  --primary-foreground: #1A1A2E;
+  --secondary: #000080;
+  --secondary-foreground: #FFFFF0;
+  --muted: #3D2B1F;
+  --muted-foreground: #C9B895;
+  --accent: #D4AF37;
+  --accent-foreground: #1A1A2E;
+  --destructive: #CC0000;
+  --destructive-foreground: #FFFFF0;
+  --border: rgba(212, 175, 55, 0.2);
+  --input: rgba(212, 175, 55, 0.1);
+  --ring: #D4AF37;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: #D4AF37;
+  --chart-2: #000080;
+  --chart-3: #C9B895;
+  --chart-4: #8B7355;
+  --chart-5: #FFFFF0;
+  --sidebar: #1A1A2E;
+  --sidebar-foreground: #FFFFF0;
+  --sidebar-primary: #D4AF37;
+  --sidebar-primary-foreground: #1A1A2E;
+  --sidebar-accent: #2B2B40;
+  --sidebar-accent-foreground: #FFFFF0;
+  --sidebar-border: rgba(212, 175, 55, 0.2);
+  --sidebar-ring: #D4AF37;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+
+  /**
+  * Default typography styles for HTML elements (h1-h4, p, label, button, input).
+  * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
+  */
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    font-family: var(--font-serif);
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    font-family: var(--font-serif);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    font-family: var(--font-serif);
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    font-family: var(--font-serif);
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+}
